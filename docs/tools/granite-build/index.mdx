@@ -1,0 +1,66 @@
+---
+sidebar_position: 1
+sidebar_label: Overview
+title: Granite.build
+description: Granite.build, an open source tool for defining and running model pipelines such as fine-tuning and evaluation, locally or on cloud and cluster infrastructure.
+---
+
+import GraniteBuildDiagram from '@site/src/components/GraniteBuildDiagram';
+
+# Granite.build
+
+:::caution[Alpha]
+Granite.build is in alpha. It's under active development, and its configuration format, commands, and APIs may change between releases.
+:::
+
+:::note[Draft content]
+This page is draft content for review.
+:::
+
+**Granite.build** is an open source tool for building models. You describe a model workflow once, such as downloading a model, fine-tuning it, evaluating it, and publishing the result, and Granite.build runs each stage on the compute you choose: your laptop, a container, a Kubernetes cluster, or a cloud GPU.
+
+## Why Granite.build
+
+Customizing a model is rarely a single command. It's a chain of stages, each with its own scripts, hardware needs, and inputs and outputs. Wiring those stages together by hand makes runs hard to repeat, hard to share, and hard to move from a laptop to a cluster.
+
+Granite.build turns that chain into a single, declarative pipeline:
+
+- **Repeatable.** The whole workflow lives in one file that you can version, review, and run again.
+- **Portable.** The same pipeline runs locally while you iterate and on larger infrastructure when you scale up. You change where it runs, not what it does.
+- **Traceable.** Granite.build tracks the models, datasets, and other artifacts each stage consumes and produces, so you can see where a result came from.
+
+## How it works
+
+A few concepts are enough to read any Granite.build pipeline:
+
+- **Build file.** A YAML file, `build.yaml`, that defines the pipeline.
+- **Targets.** The named stages of the pipeline, such as "download", "fine-tune", and "evaluate".
+- **Steps.** The units of work a target runs. You can use built-in steps or bring your own code or container image.
+- **Artifacts.** The models, datasets, and files that flow between targets. When one target produces an output that another target consumes, Granite.build runs them in order.
+- **Environments.** Where steps run. Each target can run in a different environment.
+
+You submit a build with the `gb` command-line client or the web dashboard, and the Granite.build server schedules each target and tracks its progress. The server can run as a lightweight standalone process on your own machine or as a shared service for a team.
+
+<GraniteBuildDiagram />
+
+For the components behind the server and how they run each build, see [How the pieces fit together](https://github.com/ibm-granite/granite.build#how-the-pieces-fit-together) in the repository.
+
+## Get started
+
+The fastest way to try Granite.build is the standalone setup, which runs entirely on your machine with no cloud account or container runtime required. Follow the [Quick start](https://github.com/ibm-granite/granite.build#quick-start-standalone) in the repository, then the [Getting started guide](https://github.com/ibm-granite/granite.build/blob/main/docs/getting-started.md) for a fuller walkthrough of your first build.
+
+## Learn more
+
+The [Granite.build repository](https://github.com/ibm-granite/granite.build) is the source of truth for installation, configuration, and reference material.
+
+| If you want to | Start here |
+| -------------- | ---------- |
+| Run your first build | [Getting started](https://github.com/ibm-granite/granite.build/blob/main/docs/getting-started.md) |
+| Browse all documentation by role | [Documentation index](https://github.com/ibm-granite/granite.build/blob/main/docs/README.md) |
+| Write your own pipeline | [`build.yaml` reference](https://github.com/ibm-granite/granite.build/blob/main/docs/builds/build-yaml-reference.md) |
+| Run ready-made pipelines for Granite models | [Recipes](./recipes.mdx) |
+| Try a guided demo | [Demos](https://github.com/ibm-granite/granite.build/blob/main/docs/demos/README.md) |
+| Look up a term | [Glossary](https://github.com/ibm-granite/granite.build/blob/main/docs/glossary.md) |
+| See what changed in each release | [Changelog](https://github.com/ibm-granite/granite.build/blob/main/CHANGELOG.md) |
+| Ask a question or share feedback | [Discussions](https://github.com/ibm-granite/granite.build/discussions) and [issues](https://github.com/ibm-granite/granite.build/issues) |
+| Contribute | [Contributing guide](https://github.com/ibm-granite/granite.build/blob/main/CONTRIBUTING.md) |

@@ -1,0 +1,50 @@
+---
+sidebar_position: 2
+title: Granite.build recipes
+sidebar_label: Recipes
+description: Ready-to-run Granite.build pipelines for adapting, distilling, and evaluating Granite models.
+---
+
+# Granite.build recipes
+
+:::note[Draft content]
+This page is draft content for review.
+:::
+
+**Recipes** are ready-to-run Granite.build pipelines for specific Granite workflows, such as training adapters, distilling a model, or running a benchmark suite. The Granite.build project maintains them in the repository, so they give you these capabilities out of the box: pick a recipe, supply your own settings and data, and run it.
+
+Recipes are different from the builds that the community shares. A recipe is maintained and tested together with Granite.build itself. For pipelines and examples from the community, see [Community artifacts](../../tutorials/community-artifacts.mdx).
+
+## Before you start
+
+Most recipes train or evaluate models at scale, so they target GPU clusters or cloud accounts rather than a laptop. Many also need a private settings file that describes your cluster, storage, and credentials. Each recipe's README lists what it needs. Read it before your first run.
+
+If you haven't used Granite.build yet, start with the [Quick start](https://github.com/ibm-granite/granite.build#quick-start-standalone) to learn the basics on your own machine.
+
+## Recipe groups
+
+The recipes are grouped by model or workflow. The [recipes folder](https://github.com/ibm-granite/granite.build/tree/main/recipes) in the repository has the full, current list.
+
+### Granite Switch
+
+Train adapters for a Granite base model, such as LoRA and aLoRA adapters, that you can then compose into a single deployable model with Granite Switch. For background on adapters and Switch, see [Adapters and composition](../../models/concepts/adapters-and-composition.mdx).
+
+[Granite Switch recipes](https://github.com/ibm-granite/granite.build/tree/main/recipes/granite-switch)
+
+### Granite 4.0 350M
+
+End-to-end workflows for the small Granite 4.0 350M model: supervised fine-tuning, reinforcement learning, and evaluation suites that cover general knowledge, math, code, multilingual, safety, and function calling.
+
+[Granite 4.0 350M recipes](https://github.com/ibm-granite/granite.build/tree/main/recipes/granite4-350m)
+
+### Distillation
+
+Train a smaller student model from a larger teacher model, measuring progress at checkpoints along the way, with optional benchmark evaluations of the results.
+
+[Distillation recipes](https://github.com/ibm-granite/granite.build/tree/main/recipes/distill)
+
+### Evaluations
+
+Run widely used benchmarks against a model, across areas such as reasoning, math, coding, function calling, agentic tasks, and safety. Each benchmark is its own recipe, so you can run only the ones you need.
+
+[Evaluation recipes](https://github.com/ibm-granite/granite.build/tree/main/recipes/evals)
