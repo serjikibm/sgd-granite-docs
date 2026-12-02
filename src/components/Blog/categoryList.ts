@@ -26,7 +26,7 @@ export const blogCategories: BlogCategory[] = [
     key: 'tools',
     label: 'Tools',
     description:
-      'What is new in Granite tools such as Granite.build, Granite.mem, and Granite.loop.',
+      'What is new in Granite tools such as Granite.build.',
     hue: 'teal',
   },
   {

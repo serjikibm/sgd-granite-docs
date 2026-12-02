@@ -17,14 +17,6 @@ llmon:
 # Tools
 granite-build:
   label: Granite.build
-granite-mem:
-  label: Granite.mem
-granite-loop:
-  label: Granite.loop
-alchemy:
-  label: Alchemy
-prompt2program:
-  label: Prompt2Program
 
 # Community
 news:

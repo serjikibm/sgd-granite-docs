@@ -49,15 +49,11 @@ function useCards(): Card[] {
       description: translate({
         id: 'homepage.cards.tools.description',
         message:
-          'Explore Granite.build, Granite.mem, Granite.loop, Alchemy, and Prompt2Program.',
+          'Explore Granite.build and other Granite tools.',
       }),
       to: '/tools',
       tags: [
         translate({id: 'homepage.cards.tags.graniteBuild', message: 'Granite.build'}),
-        translate({id: 'homepage.cards.tags.graniteMem', message: 'Granite.mem'}),
-        translate({id: 'homepage.cards.tags.graniteLoop', message: 'Granite.loop'}),
-        translate({id: 'homepage.cards.tags.alchemy', message: 'Alchemy'}),
-        translate({id: 'homepage.cards.tags.prompt2Program', message: 'Prompt2Program'}),
       ],
     },
     {
