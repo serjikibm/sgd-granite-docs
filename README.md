@@ -6,24 +6,24 @@ Every merge to `main` triggers CI, which builds the site and deploys it. There i
 
 ---
 
-## Repository layout
+## Repository Layout
 
-| Path | What's there |
-| ---- | ------------ |
-| `docs/` | Docs pages: `models/`, `tools/`, `tutorials/` |
-| `blog/` | Blog posts, plus `authors.yml` and `tags.yml` |
-| `data/` | Model catalog data used to generate parts of the Models docs |
-| `scripts/generate-models.mjs` | Generates `docs/models/_generated/` from `data/` |
-| `src/pages/index.tsx` | Landing page |
-| `src/css/custom.css` | Carbon look and feel for Docusaurus (tokens, header, search, side nav, tables, footer) |
-| `src/components/` | Landing page artwork and the blog components (`Blog/`) |
-| `src/theme/` | Swizzled Docusaurus theme components (footer and all blog pages) |
-| `src/plugins/blogPostsData.ts` | Blog plugin: post summaries as global data, and the category pages |
-| `static/` | Images, the IBM Analytics script (`analytics.js`), and `robots.txt` |
-| `redirects.ts` | Redirects for moved and removed URLs |
-| `sidebars.ts` | Sidebar, generated from the `docs/` folder structure |
-| `docusaurus.config.ts` | Site configuration |
-| `.github/workflows/docs-publish.yml` | CI: build, checks, and deploy |
+| Path                                 | What's there                                                                           |
+| ------------------------------------ | -------------------------------------------------------------------------------------- |
+| `docs/`                              | Docs pages: `models/`, `tools/`, `tutorials/`                                          |
+| `blog/`                              | Blog posts, plus `authors.yml` and `tags.yml`                                          |
+| `data/`                              | Model catalog data used to generate parts of the Models docs                           |
+| `scripts/generate-models.mjs`        | Generates `docs/models/_generated/` from `data/`                                       |
+| `src/pages/index.tsx`                | Landing page                                                                           |
+| `src/css/custom.css`                 | Carbon look and feel for Docusaurus (tokens, header, search, side nav, tables, footer) |
+| `src/components/`                    | Landing page artwork and the blog components (`Blog/`)                                 |
+| `src/theme/`                         | Swizzled Docusaurus theme components (footer and all blog pages)                       |
+| `src/plugins/blogPostsData.ts`       | Blog plugin: post summaries as global data, and the category pages                     |
+| `static/`                            | Images, the IBM Analytics script (`analytics.js`), and `robots.txt`                    |
+| `redirects.ts`                       | Redirects for moved and removed URLs                                                   |
+| `sidebars.ts`                        | Sidebar, generated from the `docs/` folder structure                                   |
+| `docusaurus.config.ts`               | Site configuration                                                                     |
+| `.github/workflows/docs-publish.yml` | CI: build, checks, and deploy                                                          |
 
 ---
 
@@ -50,9 +50,9 @@ The site is served at **http://localhost:3000/granite/docs/**.
 
 The site is served at `/granite/docs/` on www.ibm.com. The ibm.com proxy forwards `www.ibm.com/granite/docs/*` to GitHub Pages, so the base URL isn't hardcoded. `docusaurus.config.ts` reads it from two environment variables, which the CI workflow sets:
 
-| Repository | `DOCS_BASE_URL` | `DOCS_SITE_URL` | Site |
-| ---------- | --------------- | --------------- | ---- |
-| `ibm-granite/docs` (production) | `/granite/docs/` | `https://www.ibm.com` | https://www.ibm.com/granite/docs/ |
+| Repository                          | `DOCS_BASE_URL`         | `DOCS_SITE_URL`            | Site                                            |
+| ----------------------------------- | ----------------------- | -------------------------- | ----------------------------------------------- |
+| `ibm-granite/docs` (production)     | `/granite/docs/`        | `https://www.ibm.com`      | https://www.ibm.com/granite/docs/               |
 | A fork, for example `<user>/<repo>` | `/<repo>/granite/docs/` | `https://<user>.github.io` | `https://<user>.github.io/<repo>/granite/docs/` |
 
 Without the variables, the defaults are `/granite/docs/` and `https://ibm-granite.github.io`.
@@ -113,10 +113,10 @@ description: One sentence describing what this page covers.
 ---
 ```
 
-| Optional field | Purpose |
-| -------------- | ------- |
-| `sidebar_label` | Sidebar name, if different from `title` |
-| `sidebar_position` | Order within the folder |
+| Optional field     | Purpose                                 |
+| ------------------ | --------------------------------------- |
+| `sidebar_label`    | Sidebar name, if different from `title` |
+| `sidebar_position` | Order within the folder                 |
 
 For callouts, use Docusaurus admonitions:
 
@@ -152,7 +152,7 @@ Posts live in `blog/` as `YYYY-MM-DD-<name>.mdx`, or as a `YYYY-MM-DD-<name>/ind
 ```mdx
 ---
 slug: llmon-preview
-title: 'LLMON: teaching Granite to tell instructions from data'
+title: "LLMON: teaching Granite to tell instructions from data"
 description: One or two sentences, shown on cards and as the post's subtitle.
 category: models
 authors: [granite-team]
@@ -162,19 +162,19 @@ image: ./cover.png
 
 Opening paragraph, shown in feeds and previews.
 
-{/*truncate*/}
+{/* truncate */}
 
 The rest of the post.
 ```
 
-| Field | Notes |
-| ----- | ----- |
-| `slug` | Short URL, `/blog/<slug>`. Without it the URL is date based (`/blog/2026/11/12/...`). Don't use a category key (`models`, `tools`, `community`) as a slug. |
-| `description` | Shown on cards and as the subtitle on the post page. Without it, cards fall back to the start of the post and the post has no subtitle. |
-| `category` | Required, exactly one: `models`, `tools`, or `community`. The build warns when it's missing or unknown. |
-| `authors` | Keys from `blog/authors.yml`. |
-| `tags` | Keys from `blog/tags.yml`. Tags are free form and not tied to a category; add new ones to `tags.yml` (the build warns about tags that aren't listed). |
-| `image` | Optional cover image. Without one, the post gets generated honeycomb artwork in its category's color. |
+| Field         | Notes                                                                                                                                                      |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `slug`        | Short URL, `/blog/<slug>`. Without it the URL is date based (`/blog/2026/11/12/...`). Don't use a category key (`models`, `tools`, `community`) as a slug. |
+| `description` | Shown on cards and as the subtitle on the post page. Without it, cards fall back to the start of the post and the post has no subtitle.                    |
+| `category`    | Required, exactly one: `models`, `tools`, or `community`. The build warns when it's missing or unknown.                                                    |
+| `authors`     | Keys from `blog/authors.yml`.                                                                                                                              |
+| `tags`        | Keys from `blog/tags.yml`. Tags are free form and not tied to a category; add new ones to `tags.yml` (the build warns about tags that aren't listed).      |
+| `image`       | Optional cover image. Without one, the post gets generated honeycomb artwork in its category's color.                                                      |
 
 Also:
 
@@ -196,12 +196,12 @@ Also:
 
 On every pull request and push to `main`, `.github/workflows/docs-publish.yml` runs:
 
-| Check | Blocks the build? |
-| ----- | ----------------- |
-| `npm run typecheck` | Yes |
-| `npm run build`, which fails on broken links, broken anchors, duplicate routes, and invalid redirects | Yes |
-| markdownlint on `docs/` and `blog/` (rules in `docs/.markdownlint.json`) | No |
-| codespell on `docs/` and `blog/` | No |
+| Check                                                                                                 | Blocks the build? |
+| ----------------------------------------------------------------------------------------------------- | ----------------- |
+| `npm run typecheck`                                                                                   | Yes               |
+| `npm run build`, which fails on broken links, broken anchors, duplicate routes, and invalid redirects | Yes               |
+| markdownlint on `docs/` and `blog/` (rules in `docs/.markdownlint.json`)                              | No                |
+| codespell on `docs/` and `blog/`                                                                      | No                |
 
 An external link check (lychee) runs weekly and on manual dispatch. A push to `main` also deploys the site. In a fork, a manual run deploys too (see [Base URL and deployment](#base-url-and-deployment)).
 
